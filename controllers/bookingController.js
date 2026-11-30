@@ -50,8 +50,8 @@ exports.createBooking = async (req, res, next) => {
   res.redirect('/');
 };
 
-exports.getBookings = factoryController.findMany('Booking');
-exports.getBookingById = factoryController.findOne('Booking');
-exports.createBooking = factoryController.createOne('Booking');
-exports.deleteBooking = factoryController.deleteOne('Booking');
-exports.updateBooking = factoryController.updateOne('Booking');
+exports.getBookings = factoryController.findMany(Booking);
+exports.getBookingById = factoryController.findOne(Booking);
+exports.createBooking = factoryController.createOne(Booking);
+exports.deleteBooking = factoryController.deleteOne(Booking);
+exports.updateBooking = factoryController.updateOne(Booking);
