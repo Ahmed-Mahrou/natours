@@ -1,0 +1,1 @@
+(()=>{const t=Stripe("pk_test_51UgbF873jMPCPWI40kyyYSKAkUqYLlYZ5h3tYWUSeUqNQ2GoSV8ipIeWxkvVJHTP0l96lCekyJMOyfsLSsJmWr4k00YupXzl7Z");document.getElementById("book-tour").addEventListener("click",async function(e){const o=e.currentTarget.dataset.tourId,s=await axios.get(`/api/v1/booking/checkout-session/${o}`);await t.redirectToCheckout({sessionId:s.data.session.id})})})();

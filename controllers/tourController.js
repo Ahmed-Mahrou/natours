@@ -23,7 +23,6 @@ exports.uploadTourImages = upload.fields([
 ]);
 
 exports.resizeTourImages = async (req, res, next) => {
-  console.log(req.files.imageCover);
   if (req.files.imageCover) {
     req.body.imageCover = `tour-${req.params.id}-${Date.now()}.jpeg`;
     await sharp(req.files.imageCover[0].buffer)

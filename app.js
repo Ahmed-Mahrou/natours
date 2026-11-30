@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
+const compression = require('compression');
 require('dotenv').config();
 const { rateLimit } = require('express-rate-limit');
 const helmet = require('helmet');
@@ -95,6 +96,8 @@ app.use(
   }),
 );
 
+app.use(compression());
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(viewRoutes);
@@ -120,7 +123,7 @@ async function startServer() {
       console.log('listening to encoming requests');
     });
   } catch (err) {
-    console.log(err.name, err.message);
+    console.log(err);
     process.exit(1);
   }
 }

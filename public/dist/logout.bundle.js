@@ -1,0 +1,1 @@
+document.querySelector(".out").addEventListener("click",async function(){try{"success"===(await axios.get("/api/v1/users/logout")).data.status&&(alert("logout successfuly"),window.location.reload())}catch(t){alert(t.response.data.message)}});

@@ -161,12 +161,12 @@ tourSchema.pre(/^find/, function () {
   });
 });
 
-tourSchema.post(/^find/, function (docs, next) {
-  console.log(
-    `this query is executed in ${Date.now() - this.start} milliseconds`,
-  );
-  next();
-});
+// tourSchema.post(/^find/, function (docs, next) {
+//   console.log(
+//     `this query is executed in ${Date.now() - this.start} milliseconds`,
+//   );
+//   next();
+// });
 tourSchema.pre('aggregate', function () {
   this.pipeline().unshift({ $match: { secretTour: { $ne: true } } });
 });

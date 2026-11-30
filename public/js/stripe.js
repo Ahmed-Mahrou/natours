@@ -10,7 +10,6 @@ document
     const session = await axios.get(
       `/api/v1/booking/checkout-session/${tourId}`,
     );
-    console.log(session);
 
     //2)create a checkout form + charge a credit card
     await stripe.redirectToCheckout({

@@ -7,7 +7,7 @@ document
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
     try {
-      const res = await axios.post('http://localhost:3000/api/v1/users/login', {
+      const res = await axios.post('/api/v1/users/login', {
         email,
         password,
       });

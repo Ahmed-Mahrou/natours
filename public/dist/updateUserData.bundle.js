@@ -1,0 +1,1 @@
+document.querySelector(".form-user-data").addEventListener("submit",async function(e){e.preventDefault();const a=document.getElementById("name").value,t=document.getElementById("email").value;try{"success"===(await axios.patch("/api/v1/users/updateMe",{name:a,email:t})).data.status&&(alert("updated successfuly"),location.assign("/me"))}catch(e){alert(e.response.data.message)}});
