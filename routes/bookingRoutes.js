@@ -16,7 +16,7 @@ router.use(
 router
   .route('/')
   .get(bookingController.getBookings)
-  .post(bookingController.createBooking);
+  .post(bookingController.createBookingAdmin);
 
 router
   .route('/:id')

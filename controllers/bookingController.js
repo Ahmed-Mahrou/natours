@@ -52,6 +52,6 @@ exports.createBooking = async (req, res, next) => {
 
 exports.getBookings = factoryController.findMany(Booking);
 exports.getBookingById = factoryController.findOne(Booking);
-exports.createBooking = factoryController.createOne(Booking);
+exports.createBookingAdmin = factoryController.createOne(Booking);
 exports.deleteBooking = factoryController.deleteOne(Booking);
 exports.updateBooking = factoryController.updateOne(Booking);
