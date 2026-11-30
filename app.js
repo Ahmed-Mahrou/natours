@@ -119,8 +119,8 @@ app.use(errorHandler);
 async function startServer() {
   try {
     await connectToDatabase();
-    app.listen(port, () => {
-      console.log('listening to encoming requests');
+    app.listen(port, '0.0.0.0', () => {
+      console.log(`App running on port ${port}`);
     });
   } catch (err) {
     console.log(err);
