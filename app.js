@@ -33,6 +33,7 @@ app.use(
           "'self'",
           'https://cdn.jsdelivr.net',
           'https://js.stripe.com',
+          'https://dist.stripe.com', // Added
         ],
 
         connectSrc: [
