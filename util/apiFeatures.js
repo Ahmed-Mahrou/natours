@@ -50,5 +50,3 @@ module.exports = class ApiFeatures {
     return this;
   }
 };
-
-console.log('sss');

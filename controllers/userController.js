@@ -41,11 +41,19 @@ exports.resizeImage = async (req, res, next) => {
 };
 
 exports.upadatME = async (req, res, next) => {
+  if (!req.body) {
+    return res.status(200).json({
+      status: 'success',
+      data: {
+        user: req.user,
+      },
+    });
+  }
   if (req.body.password || req.body.confirmPassword) {
     throw new AppError("you can't update password here", 400);
   }
   const userUpdates = {
-    photo: req.file.filename || req.user.photo,
+    photo: req.file ? req.file.filename : req.user.photo,
     name: req.body.name || req.user.name,
     email: req.body.email || req.user.email,
   };
