@@ -8,6 +8,7 @@ const helmet = require('helmet');
 const mongoSenitize = require('express-mongo-sanitize');
 const xss = require('xss-clean');
 const hpp = require('hpp');
+const cors = require('cors');
 const viewRoutes = require('./routes/viewRoutes');
 const tourRoutes = require('./routes/tourRoutes');
 const userRoutes = require('./routes/userRoutes');
@@ -23,6 +24,16 @@ const app = express();
 //setting teplete engine to pug
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
+
+const corsOptions = {
+  origin: 'https://natours-sooty-ten.vercel.app', // no trailing slash!
+  methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true, // only needed if you use cookies (e.g. JWT in a cookie)
+};
+
+// Must come BEFORE your routes
+app.use(cors(corsOptions));
 
 //helmet is using for adding http headers for security
 app.use(
