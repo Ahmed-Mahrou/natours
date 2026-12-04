@@ -20,6 +20,7 @@ const errorHandler = require('./controllers/error');
 
 const port = process.env.PORT;
 const app = express();
+app.enable('trust proxy');
 
 //setting teplete engine to pug
 app.set('view engine', 'pug');
