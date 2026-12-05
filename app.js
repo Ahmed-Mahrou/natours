@@ -3,7 +3,7 @@ const path = require('path');
 const cookieParser = require('cookie-parser');
 const compression = require('compression');
 require('dotenv').config();
-const { rateLimit } = require('express-rate-limit');
+const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
 const helmet = require('helmet');
 const mongoSenitize = require('express-mongo-sanitize');
 const xss = require('xss-clean');
@@ -20,7 +20,7 @@ const errorHandler = require('./controllers/error');
 
 const port = process.env.PORT;
 const app = express();
-app.enable('trust proxy');
+app.set('trust proxy', 1);
 
 //setting teplete engine to pug
 app.set('view engine', 'pug');
@@ -73,6 +73,7 @@ const limiter = rateLimit({
   },
   standardHeaders: 'draft-8',
   legacyHeaders: false,
+  keyGenerator: (req) => ipKeyGenerator(req.headers['x-real-ip'] || req.ip),
   // skipSuccessfulRequests: true,
 });
 app.use('/api', limiter);
